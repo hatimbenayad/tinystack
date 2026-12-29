@@ -128,7 +128,7 @@ fn parse_email(
         None => ("", normalized.clone()),
     };
 
-    let mut headers = BTreeMap::new();
+    let mut headers: BTreeMap<String, String> = BTreeMap::new();
     let mut last_key: Option<String> = None;
     for line in hdr_block.lines() {
         if (line.starts_with(' ') || line.starts_with('\t')) && last_key.is_some() {
