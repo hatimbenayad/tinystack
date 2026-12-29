@@ -1243,17 +1243,14 @@ dependencies = [
  "chrono",
  "clap",
  "cron",
- "http-body-util",
  "md5",
  "owo-colors",
  "reqwest",
  "serde",
  "serde_json",
  "tempfile",
- "thiserror",
  "tokio",
  "toml",
- "tower",
 ]
 
 [[package]]

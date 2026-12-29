@@ -326,3 +326,44 @@ async fn smtp_catcher_and_dashboard_api_integration() {
 
     stack.shutdown().await;
 }
+
+#[tokio::test]
+async fn disk_persistence_reloads_s3_and_redis_state() {
+    let dir = tempfile::tempdir().expect("tempdir");
+    let mut cfg = ephemeral_test_config();
+    cfg.data_dir = dir.path().to_path_buf();
+
+    let state1 = AppState::new(cfg.clone(), false).expect("state1");
+    state1
+        .s3
+        .put_object(
+            "uploads",
+            "persist.txt",
+            "text/plain".to_string(),
+            b"persisted-data".to_vec(),
+        )
+        .await
+        .expect("put persisted");
+    state1
+        .redis
+        .execute(&["SET".into(), "persisted_key".into(), "ok".into()])
+        .await;
+    state1.redis.persist_snapshot().await.expect("save snap");
+
+    // Reload fresh AppState from the same disk directory
+    let state2 = AppState::new(cfg, false).expect("state2");
+    let (_, bytes) = state2
+        .s3
+        .get_object("uploads", "persist.txt")
+        .await
+        .expect("reload s3 object");
+    assert_eq!(bytes, b"persisted-data");
+    let (resp, _) = state2
+        .redis
+        .execute(&["GET".into(), "persisted_key".into()])
+        .await;
+    assert_eq!(
+        resp,
+        tinystack::services::redis::RespValue::BulkString(Some("ok".to_string()))
+    );
+}
