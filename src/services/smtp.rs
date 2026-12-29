@@ -50,7 +50,7 @@ impl MailStore {
                     }
                 }
             }
-            loaded.sort_by(|a, b| b.received_at.cmp(&a.received_at));
+            loaded.sort_by_key(|a| std::cmp::Reverse(a.received_at));
         }
         let next = loaded.len() as u64 + 1;
         Ok(Self {
