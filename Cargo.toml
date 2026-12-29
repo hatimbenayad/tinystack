@@ -1,0 +1,36 @@
+[package]
+name = "tinystack"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Zero-Docker local cloud in one 15MB Rust binary — S3, Redis, SMTP email catcher, cron runner, and web dashboard in 50ms."
+repository = "https://github.com/hatimbenayad/tinystack"
+readme = "README.md"
+keywords = ["localstack", "s3", "redis", "smtp", "devtools"]
+categories = ["command-line-utilities", "development-tools", "network-programming"]
+
+[dependencies]
+anyhow = "1"
+axum = "0.8"
+chrono = { version = "0.4", features = ["serde"] }
+clap = { version = "4", features = ["derive"] }
+cron = "0.13"
+md5 = "0.7"
+owo-colors = "4"
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+tokio = { version = "1", features = ["full"] }
+toml = "0.8"
+
+[dev-dependencies]
+http-body-util = "0.1"
+tempfile = "3"
+tower = { version = "0.5", features = ["util"] }
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+strip = true

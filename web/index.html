@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>tinystack — Local Cloud Dashboard</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="dot"></span>
+      <strong>tinystack</strong>
+      <span id="meta-badge" class="badge">loading...</span>
+    </div>
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-tab="overview">Overview</button>
+      <button class="tab" data-tab="s3">S3 Explorer</button>
+      <button class="tab" data-tab="redis">Redis Inspector</button>
+      <button class="tab" data-tab="mail">Mail Catcher</button>
+      <button class="tab" data-tab="cron">Cron</button>
+    </nav>
+    <button id="refresh-btn" class="btn-ghost">Refresh</button>
+  </header>
+
+  <main class="container">
+    <!-- OVERVIEW -->
+    <section id="tab-overview" class="panel active">
+      <div id="service-cards" class="grid"></div>
+      <div class="card mt">
+        <div class="card-head">
+          <h2>Ready-to-Paste .env</h2>
+          <button id="copy-env-btn" class="btn">Copy .env</button>
+        </div>
+        <pre id="env-snippet" class="code"></pre>
+      </div>
+    </section>
+
+    <!-- S3 EXPLORER -->
+    <section id="tab-s3" class="panel">
+      <div class="split">
+        <div class="card">
+          <div class="card-head">
+            <h2>Buckets</h2>
+          </div>
+          <div class="row">
+            <input id="new-bucket-name" placeholder="new-bucket" />
+            <button id="create-bucket-btn" class="btn">Create</button>
+          </div>
+          <ul id="bucket-list" class="list mt-sm"></ul>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <h2 id="s3-current-bucket">Select a bucket</h2>
+          </div>
+          <div class="row">
+            <input id="upload-key" placeholder="path/to/file.txt" />
+            <input id="upload-body" placeholder="content..." />
+            <button id="upload-obj-btn" class="btn">Put Object</button>
+          </div>
+          <table class="table mt-sm">
+            <thead><tr><th>Key</th><th>Size</th><th>ETag</th><th>Actions</th></tr></thead>
+            <tbody id="object-rows"></tbody>
+          </table>
+          <pre id="s3-preview" class="code mt-sm hidden"></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- REDIS INSPECTOR -->
+    <section id="tab-redis" class="panel">
+      <div class="card">
+        <div class="card-head">
+          <h2>Quick Command</h2>
+        </div>
+        <div class="row">
+          <input id="redis-cmd" placeholder="SET hello world EX 60" />
+          <button id="redis-exec-btn" class="btn">Execute</button>
+        </div>
+        <pre id="redis-output" class="code mt-sm hidden"></pre>
+      </div>
+      <div class="card mt">
+        <div class="card-head">
+          <h2>Keys</h2>
+          <input id="redis-filter" placeholder="Filter pattern (e.g. user:*)" value="*" />
+        </div>
+        <table class="table mt-sm">
+          <thead><tr><th>Key</th><th>Type</th><th>TTL</th><th>Preview</th><th></th></tr></thead>
+          <tbody id="redis-rows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- MAIL CATCHER -->
+    <section id="tab-mail" class="panel">
+      <div class="split">
+        <div class="card">
+          <div class="card-head">
+            <h2>Inbox</h2>
+            <button id="clear-mail-btn" class="btn-ghost">Clear</button>
+          </div>
+          <ul id="mail-list" class="list mt-sm"></ul>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <h2 id="mail-subject">Select an email</h2>
+          </div>
+          <div id="mail-meta" class="muted"></div>
+          <pre id="mail-body" class="code mt-sm"></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- CRON -->
+    <section id="tab-cron" class="panel">
+      <div class="card">
+        <div class="card-head"><h2>Configured Jobs</h2></div>
+        <table class="table mt-sm">
+          <thead><tr><th>Name</th><th>Schedule</th><th>Target</th><th>Action</th></tr></thead>
+          <tbody id="cron-jobs-rows"></tbody>
+        </table>
+      </div>
+      <div class="card mt">
+        <div class="card-head"><h2>Recent Runs</h2></div>
+        <table class="table mt-sm">
+          <thead><tr><th>Job</th><th>Trigger</th><th>Status</th><th>Latency</th><th>Output</th></tr></thead>
+          <tbody id="cron-logs-rows"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,26 +1,8 @@
-# Rust build artifacts
-/target/
-**/*.rs.bk
-*.pdb
-*.profraw
-
-# TinyStack local state & runtime storage
+/target
 .tinystack/
-
-# Environment overrides
-.env
-.env.local
-.env.*.local
-
-# OS & editor artifacts
+*.log
 .DS_Store
-.AppleDouble
-.LSOverride
 Thumbs.db
-ehthumbs.db
-Desktop.ini
-*~
-*.swp
-*.swo
-.idea/
-.vscode/
+.env
+.env.*
+!.env.example
