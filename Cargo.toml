@@ -4,6 +4,7 @@ version = "0.1.0"
 edition = "2021"
 license = "MIT"
 description = "Zero-Docker local cloud in one 15MB Rust binary — S3, Redis, SMTP email catcher, cron runner, and web dashboard in 50ms."
+homepage = "https://github.com/hatimbenayad/tinystack"
 repository = "https://github.com/hatimbenayad/tinystack"
 readme = "README.md"
 keywords = ["localstack", "s3", "redis", "smtp", "devtools"]

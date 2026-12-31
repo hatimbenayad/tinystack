@@ -6,6 +6,8 @@
 
 > **Zero-Docker local cloud in one Rust binary** — S3 object storage, Redis RESP2 KV & queues, SMTP email catcher, cron/webhook runner, and embedded web dashboard booting in **`<50ms`**.
 
+![tinystack live embedded local cloud dashboard](docs/demo-dashboard.png)
+
 Stop booting Docker Desktop and burning 4–6 GB of RAM just to test file uploads, caching/queues, transactional emails, and scheduled jobs locally. `tinystack up` starts all of them natively in a single Rust process—zero containers, zero VMs, zero cloud accounts.
 
 ---
